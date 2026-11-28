@@ -1,4 +1,4 @@
-# KARMA SETU (कर्म सेतु) 🇮🇳
+# KARMA SETU (कर्म सेतु)
 > **India's AI-Powered Recruitment & Livelihood Marketplace for Organized & Unorganized Workers**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
