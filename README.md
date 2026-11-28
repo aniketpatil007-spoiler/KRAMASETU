@@ -135,17 +135,28 @@ KARMA SETU is built with Progressive Web App (PWA) standards, allowing it to fun
 
 ---
 
-## 🔑 Demo Credentials & Quick Test Accounts
+## 🔑 Authentication Options & Demo Credentials
 
-The platform includes built-in mock accounts and data for testing all features right away:
+KARMA SETU supports three distinct authentication pathways:
 
+### 1. 🌐 Google Sign-In Portal
+Click **Sign in with Google** in the top bar or within the login dialog to open the Google Sign-In Portal. You can choose:
+* **Pre-configured Accounts**: Quick sign-in as `Aniket Patil` (`aniketpradeeppatil07@gmail.com`), `Ramesh Kumar` (Worker), or `Sri Sai Constructions` (Employer).
+* **Custom Google Account**: Enter any Google email to immediately authenticate with your custom identity.
+
+### 2. 📱 Mobile Phone + SMS OTP (Primary for Workers)
+Tailored for blue-collar and unorganized workers who do not use passwords:
+* Enter any **10-digit mobile number** (e.g., `9876543210`).
+* Click **Send OTP via SMS**.
+* Enter 4-digit OTP: **`1234`** (or click **⚡ Auto-fill: 1234**).
+* **Zero email required**: Automatically creates and initializes the worker profile.
+
+### 3. 📧 Email & Password Demo Accounts
 | Role | Email | Password | Pre-loaded Capabilities |
 | :--- | :--- | :--- | :--- |
 | **Worker** | `worker@demo.com` | `worker123` | Electrician profile, active applications, AI resume generator |
 | **Employer** | `employer@demo.com` | `employer123` | Active job posts, candidate shortlist, attendance & wage ledger |
 | **Admin** | `admin@demo.com` | `admin123` | Platform moderation, suspicious job flag queue, system metrics |
-
-> **Mobile OTP Bypass**: If using the mobile number login flow, enter any 10-digit number and use the demo OTP: **`1234`**.
 
 ---
 
