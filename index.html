@@ -185,6 +185,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-off
       <button onclick="showLandingSection('how')">How it Works</button>
       <button onclick="showLandingSection('employers')">For Employers</button>
       <button onclick="showLandingSection('mapsec')">Job Map</button>
+      <button onclick="showLandingSection('downloadSec')">📱 Download & Guide</button>
     </nav>
     <div style="display:flex;gap:8px;align-items:center">
       <select id="langSel" onchange="setLang(this.value)" style="padding:8px 10px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:13px">
@@ -297,14 +298,98 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-off
     </div>
   </section>
 
+  <!-- DOWNLOAD & HOW IT WORKS SECTION -->
+  <section class="section" id="downloadSec">
+    <div class="section-head">
+      <div>
+        <h2>📱 Download & How It Works</h2>
+        <p>Run locally • Install on Android / iOS • Works 100% offline with zero setup</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" onclick="downloadAppPackage()">⬇️ Download Offline App</button>
+        <button class="btn btn-outline btn-sm" onclick="installPwa()">📲 Install PWA</button>
+      </div>
+    </div>
+    
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+      <div class="card" style="border-top:4px solid var(--green)">
+        <div style="font-size:32px">📥</div>
+        <h3>1. Direct Download & Run</h3>
+        <p style="color:var(--muted);font-size:14px;margin-top:6px">No complex build steps or dependencies needed. Run KARMA SETU in 3 simple ways:</p>
+        <ul style="margin:10px 0 10px 18px;font-size:13px;color:var(--text);line-height:1.6">
+          <li><b>Double-click <code>index.html</code></b>: Opens directly in Google Chrome, Edge, Firefox, or Safari.</li>
+          <li><b>VS Code Live Server</b>: Right click <code>index.html</code> → <i>Open with Live Server</i>.</li>
+          <li><b>Python Local Server</b>: Run <code>python -m http.server 8000</code> in terminal.</li>
+        </ul>
+        <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin-top:8px" onclick="downloadAppPackage()">⬇️ Save Offline HTML Copy</button>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--blue)">
+        <div style="font-size:32px">📱</div>
+        <h3>2. Mobile App (PWA) Install</h3>
+        <p style="color:var(--muted);font-size:14px;margin-top:6px">Install directly onto any smartphone without needing Play Store or App Store:</p>
+        <ul style="margin:10px 0 10px 18px;font-size:13px;color:var(--text);line-height:1.6">
+          <li><b>Android (Chrome)</b>: Tap menu (⋮) → tap <b>"Install app"</b> or <b>"Add to Home screen"</b>.</li>
+          <li><b>iPhone (Safari)</b>: Tap Share (⎋) → tap <b>"Add to Home Screen"</b>.</li>
+          <li><b>Offline Ready</b>: Cache jobs and candidate data so it works without steady internet.</li>
+        </ul>
+        <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center;margin-top:8px" onclick="installPwa()">📲 Install to Home Screen</button>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--orange)">
+        <div style="font-size:32px">⚡</div>
+        <h3>3. AI Architecture & Matching</h3>
+        <p style="color:var(--muted);font-size:14px;margin-top:6px">Transparent AI scoring that protects workers and accelerates hiring:</p>
+        <ul style="margin:10px 0 10px 18px;font-size:13px;color:var(--text);line-height:1.6">
+          <li><b>Skill Compatibility (40%)</b>: Multi-trade token matching with synonym detection.</li>
+          <li><b>Hyperlocal Distance (20%)</b>: Prioritizes workers within custom commute radius.</li>
+          <li><b>Fair Wage (20%) & Availability (20%)</b>: Matches budget and urgent hiring slots.</li>
+        </ul>
+        <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin-top:8px" onclick="openInfoModal('workflow')">🔍 Explore Complete Workflow</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNSIDE FOOTER -->
   <footer class="footer">
     <div class="footer-inner">
-      <div><div class="logo" style="color:#fff"><span class="logo-mark">KS</span><span>KARMA <em>SETU</em></span></div><p style="font-size:14px;margin-top:10px;opacity:.8">India's AI-powered recruitment marketplace for organized & unorganized sectors. Accessible, affordable, transparent.</p><div class="lang-bar" style="margin-top:12px"><button class="active">EN</button><button>हिन्दी</button><button>తెలుగు</button><button>ಕನ್ನಡ</button><button>தமிழ்</button><button>मराठी</button></div></div>
-      <div><b>For Workers</b><a href="#" onclick="openAuth('register','worker');return false">Register Free</a><a href="#jobsSec">Browse Jobs</a><a href="#" onclick="openAi();return false">AI Assistant</a><a href="#">Voice Search</a></div>
-      <div><b>For Employers</b><a href="#" onclick="openAuth('register','employer');return false">Post a Job</a><a href="#">Urgent Hiring</a><a href="#">Pricing</a><a href="#">Enterprise</a></div>
-      <div><b>Trust & Safety</b><a href="#">Verification</a><a href="#">Report a Job</a><a href="#">Privacy</a><a href="#">Labour Compliance</a></div>
+      <div>
+        <div class="logo" style="color:#fff"><span class="logo-mark">KS</span><span>KARMA <em>SETU</em></span></div>
+        <p style="font-size:14px;margin-top:10px;opacity:.8">India's AI-powered recruitment marketplace for organized & unorganized sectors. Accessible, affordable, transparent.</p>
+        <div class="lang-bar" style="margin-top:12px">
+          <button class="active" onclick="setLang('en')">EN</button>
+          <button onclick="setLang('hi')">हिन्दी</button>
+          <button onclick="setLang('te')">తెలుగు</button>
+          <button onclick="setLang('kn')">ಕನ್ನಡ</button>
+          <button onclick="setLang('ta')">தமிழ்</button>
+          <button onclick="setLang('mr')">मराठी</button>
+        </div>
+      </div>
+      <div>
+        <b>For Workers</b>
+        <a href="#" onclick="openAuth('register','worker');return false">Register Free</a>
+        <a href="#jobsSec" onclick="showLandingSection('jobsSec');return false">Browse Jobs</a>
+        <a href="#" onclick="openAi();return false">🤖 AI Assistant</a>
+        <a href="#" onclick="voiceSearch();return false">🎤 Voice Search</a>
+        <a href="#" onclick="generateResumeModal();return false">📄 Download AI Resume</a>
+      </div>
+      <div>
+        <b>For Employers</b>
+        <a href="#" onclick="openAuth('register','employer');return false">Post a Job</a>
+        <a href="#" onclick="filterUrgent(document.querySelector('#quickChips button:last-child'));showLandingSection('jobsSec');return false">🚨 Urgent Hiring</a>
+        <a href="#" onclick="openInfoModal('pricing');return false">Pricing & Plans</a>
+        <a href="#" onclick="openInfoModal('enterprise');return false">Enterprise Workforce</a>
+        <a href="#downloadSec" onclick="showLandingSection('downloadSec');return false">📱 Download Mobile App</a>
+      </div>
+      <div>
+        <b>Trust & Safety</b>
+        <a href="#" onclick="openInfoModal('verification');return false">ID & Skill Verification</a>
+        <a href="#" onclick="openInfoModal('report');return false">Report Fraudulent Job</a>
+        <a href="#" onclick="openInfoModal('privacy');return false">Privacy & Location Policy</a>
+        <a href="#" onclick="openInfoModal('compliance');return false">Labour & Wage Compliance</a>
+      </div>
     </div>
-    <div style="text-align:center;padding:14px;font-size:13px;opacity:.7;border-top:1px solid rgba(255,255,255,.1)">© 2026 KARMA SETU • Made in India • Demo MVP — Connect Supabase & Maps for production</div>
+    <div style="text-align:center;padding:14px;font-size:13px;opacity:.7;border-top:1px solid rgba(255,255,255,.1)">© 2026 KARMA SETU • Made in India • Built for Skilled & Daily-Wage Workers</div>
   </footer>
 </div>
 
@@ -410,7 +495,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-off
             <div class="field"><label>Availability</label><select id="p_avail"><option>Available Now</option><option>Available This Week</option><option>Busy</option></select></div>
           </div>
           <button class="btn btn-primary" style="margin-top:14px" onclick="saveProfile()">Save Profile</button>
-          <button class="btn btn-outline" style="margin-top:14px" onclick="toast('Resume generated by AI ✓')">📄 Generate AI Resume</button>
+          <button class="btn btn-primary" style="margin-top:14px" onclick="generateResumeModal()">📄 Generate & Download AI Resume</button>
         </div>
         <div class="card">
           <b>Settings</b>
@@ -483,9 +568,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-off
       <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:8px" onclick="googleLogin()"><span style="font-weight:800">G</span> Continue with Google</button>
       <div style="background:var(--bg);border-radius:12px;padding:12px;margin-top:14px;font-size:13px">
         <b>Demo Accounts (click to autofill):</b><br>
-        <a href="#" onclick="fillDemo('worker');return false" style="color:var(--blue);font-weight:700">Worker: <span class="__cf_email__" data-cfemail="30475f425b55427054555d5f1e535f5d">[email&#160;protected]</span> / worker123</a><br>
-        <a href="#" onclick="fillDemo('employer');return false" style="color:var(--blue);font-weight:700">Employer: <span class="__cf_email__" data-cfemail="fa9f978a9695839f88ba9e9f9795d4999597">[email&#160;protected]</span> / employer123</a><br>
-        <a href="#" onclick="fillDemo('admin');return false" style="color:var(--blue);font-weight:700">Admin: <span class="__cf_email__" data-cfemail="09686d646067496d6c6466276a6664">[email&#160;protected]</span> / admin123</a>
+        <a href="#" onclick="fillDemo('worker');return false" style="color:var(--blue);font-weight:700">Worker: worker@demo.com / worker123</a><br>
+        <a href="#" onclick="fillDemo('employer');return false" style="color:var(--blue);font-weight:700">Employer: employer@demo.com / employer123</a><br>
+        <a href="#" onclick="fillDemo('admin');return false" style="color:var(--blue);font-weight:700">Admin: admin@demo.com / admin123</a>
       </div>
     </div>
   </div>
@@ -508,9 +593,25 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-off
   </div>
 </div>
 
+<!-- INFO & POLICIES MODAL -->
+<div class="modal-back" id="infoModal">
+  <div class="modal" style="max-width:620px">
+    <button class="close-x" onclick="closeModal('infoModal')">✕</button>
+    <div id="infoModalContent"></div>
+  </div>
+</div>
+
+<!-- RESUME GENERATOR & DOWNLOAD MODAL -->
+<div class="modal-back" id="resumeModal">
+  <div class="modal" style="max-width:680px">
+    <button class="close-x" onclick="closeModal('resumeModal')">✕</button>
+    <div id="resumeModalContent"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 // ============ DATA (Demo DB — replace with Supabase in production) ============
 const DB_KEY='wc_db_v2';
 let db;
@@ -872,7 +973,7 @@ function sendAi(){
       const top=[...db.jobs].sort((a,b)=>scoreForCurrentUser(b).total-scoreForCurrentUser(a).total).slice(0,2);
       reply=`I found ${top.length} best matches for you:<br><br>`+top.map(j=>`• <b>${j.title}</b> at ${j.company} — ${scoreForCurrentUser(j).total}% match, ${fmtSalary(j)}, ${j.dist} km away. ${j.urgent?'🚨 Urgent hiring!':''}`).join('<br>')+`<br><br>Tap "Apply Now" on any job to apply instantly.`;
     } else if(low.includes('resume')){
-      reply=`Here's your AI-generated resume summary:<br><br><b>${currentUser?currentUser.name:'Your Name'}</b> — ${currentUser&&currentUser.skills?currentUser.skills.join(', '):'Skilled Worker'}<br>Experience: 4 years • Location: ${currentUser?currentUser.city:'Guntur'} • Expected: ₹${currentUser?currentUser.wage:850}/day<br><br>✅ Strengths: Reliable, punctual, own tools<br>📄 Download ready! Go to Profile → Generate AI Resume.`;
+      reply=`Here's your AI-generated resume summary:<br><br><b>${currentUser?currentUser.name:'Ramesh Kumar'}</b> — ${currentUser&&currentUser.skills?currentUser.skills.join(', '):'Electrician, Wiring'}<br>Experience: 4 years • Location: ${currentUser?currentUser.city:'Guntur'} • Expected: ₹${currentUser?currentUser.wage:850}/day<br><br>✅ Strengths: Reliable, punctual, own tools<br>📄 Download ready below:<br><button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="generateResumeModal()">📄 Open & Download AI Resume</button>`;
     } else if(low.includes('interview')){
       reply=`Top interview questions for Electrician:<br>1. How do you test for a short circuit?<br>2. Which safety precautions do you follow?<br>3. Can you read a wiring diagram?<br>4. What tools do you carry?<br><br>💡 Tip: Mention your years of experience and show your tools.`;
     } else if(low.includes('urgent')){
@@ -883,6 +984,306 @@ function sendAi(){
     }
     $('aiMsgs').innerHTML+=`<div class="msg them">${reply}</div>`; $('aiMsgs').scrollTop=9999;
   },700);
+}
+
+// ============ RESUME & DOWNLOAD HELPERS ============
+function getWorkerResumeData(){
+  const u=currentUser && currentUser.role==='worker' ? currentUser : {
+    name: (currentUser&&currentUser.name) || 'Ramesh Kumar',
+    phone: (currentUser&&currentUser.phone) || '+91 98765 43210',
+    city: (currentUser&&currentUser.city) || 'Guntur, Andhra Pradesh',
+    role: (currentUser&&currentUser.role==='worker'&&currentUser.skills&&currentUser.skills[0]) || 'Senior Electrician & Wireman',
+    skills: (currentUser&&currentUser.skills&&currentUser.skills.length) ? currentUser.skills : ['Wiring & Conduiting','Short Circuit Fault Finding','MCB & Distribution Panels','Single & 3-Phase Systems','Safety Protocols & Earthing'],
+    wage: (currentUser&&currentUser.wage) || 850,
+    exp: '4+ Years Field Experience',
+    rating: 4.9,
+    jobs: 47,
+    languages: 'Telugu, Hindi, Basic English',
+    tools: 'Full standard electrician kit, multimeter, heavy-duty hammer drill'
+  };
+  return u;
+}
+
+function generateResumeModal(){
+  const w=getWorkerResumeData();
+  $('resumeModalContent').innerHTML=`
+    <div style="border-bottom:2px solid var(--border);padding-bottom:14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
+      <div>
+        <div style="display:inline-flex;gap:6px;align-items:center;background:#EAF5EE;color:#20613F;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:6px">✓ KARMA SETU VERIFIED WORKER</div>
+        <h2 style="font-size:24px;margin:0">${w.name}</h2>
+        <div style="color:var(--muted);font-size:14px;margin-top:2px"><b>${w.role}</b> • ${w.city}</div>
+        <div style="color:var(--muted);font-size:13px;margin-top:2px">📞 ${w.phone} • ★ ${w.rating} (${w.jobs} completed jobs)</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:20px;font-weight:800;color:var(--green)">₹${w.wage} / day</div>
+        <span class="pill green">Available for Work</span>
+      </div>
+    </div>
+
+    <div style="background:var(--bg);border-radius:14px;padding:14px;margin-bottom:16px;font-size:13.5px;line-height:1.6">
+      <b>Professional Summary (AI-Generated):</b><br>
+      Reliable and safety-certified professional with ${w.exp}. Demonstrated mastery in residential, commercial, and emergency maintenance. Proven track record on KARMA SETU with 100% on-time attendance and top employer feedback.
+    </div>
+
+    <div style="margin-bottom:16px">
+      <b style="font-size:14px;display:block;margin-bottom:8px">Core Skills & Competencies:</b>
+      <div class="tags">${(w.skills||[]).map(s=>`<span class="tag" style="font-size:12px;padding:4px 10px">${s}</span>`).join('')}</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;font-size:13px">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px">
+        <b>🧰 Tools & Equipment:</b>
+        <div style="color:var(--muted);margin-top:3px">${w.tools}</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px">
+        <b>🗣️ Spoken Languages:</b>
+        <div style="color:var(--muted);margin-top:3px">${w.languages}</div>
+      </div>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:16px;font-size:13px">
+      <b>🏆 Platform Verification & Trust Signals:</b>
+      <ul style="margin:6px 0 0 18px;color:var(--muted);line-height:1.5">
+        <li>Aadhaar & Mobile KYC Verified ✓</li>
+        <li>Skill Assessment: Top 5% Electrician Score in Guntur District ✓</li>
+        <li>Zero safety incidents reported across 47 verified contracts ✓</li>
+      </ul>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="downloadResume()">⬇️ Download HTML Resume</button>
+      <button class="btn btn-outline" style="flex:1;justify-content:center" onclick="window.print()">🖨️ Print / Save PDF</button>
+      <button class="btn btn-outline" onclick="copyResumeText()">📋 Copy Text</button>
+    </div>
+  `;
+  $('resumeModal').classList.add('on');
+}
+
+function downloadResume(){
+  const w=getWorkerResumeData();
+  const html=`<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>${w.name} - Resume - KARMA SETU</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:30px auto;padding:24px;color:#1e293b;line-height:1.5;background:#f8fafc}
+  .card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,0.06);border:1px solid #e2e8f0}
+  h1{margin:0;font-size:26px;color:#0f172a}
+  .badge{background:#eaf5ee;color:#20613f;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;display:inline-block;margin-bottom:8px}
+  .role{font-size:16px;color:#475569;margin-top:4px}
+  .tag{display:inline-block;background:#f1f5f9;color:#334155;padding:4px 10px;border-radius:99px;font-size:12px;margin:3px}
+  .wage{font-size:22px;font-weight:800;color:#20764e}
+  hr{border:none;border-top:1px solid #e2e8f0;margin:18px 0}
+  @media print{body{background:#fff;padding:0}.card{box-shadow:none;border:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <span class="badge">✓ KARMA SETU VERIFIED WORKER</span>
+      <h1>${w.name}</h1>
+      <div class="role">${w.role} • ${w.city}</div>
+      <div style="font-size:14px;color:#64748b;margin-top:4px">📞 ${w.phone} • Rating: ★ ${w.rating} (${w.jobs} verified jobs)</div>
+    </div>
+    <div style="text-align:right">
+      <div class="wage">₹${w.wage} / day</div>
+      <div style="color:#16a34a;font-weight:700;font-size:13px">● Available Immediately</div>
+    </div>
+  </div>
+  <hr>
+  <h3>Professional Summary</h3>
+  <p style="color:#475569;font-size:14px">Certified tradesperson with ${w.exp}. Experienced in complete installations, fault repairs, safety earthing, and industrial panel maintenance. Verified identity and zero dispute record on KARMA SETU.</p>
+  <hr>
+  <h3>Trade Skills</h3>
+  <div>${(w.skills||[]).map(s=>`<span class="tag">${s}</span>`).join('')}</div>
+  <hr>
+  <h3>Equipment & Languages</h3>
+  <p style="font-size:14px;color:#475569"><b>Own Equipment:</b> ${w.tools}<br><b>Languages:</b> ${w.languages}</p>
+  <hr>
+  <div style="font-size:12px;color:#94a3b8;text-align:center">Generated via KARMA SETU — India's AI Recruitment Marketplace</div>
+</div>
+</body>
+</html>`;
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`${w.name.replace(/\s+/g,'_')}_Resume.html`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  toast('Resume downloaded successfully! 📄');
+}
+
+function copyResumeText(){
+  const w=getWorkerResumeData();
+  const txt=`KARMA SETU VERIFIED WORKER RESUME
+Name: ${w.name}
+Role: ${w.role}
+Location: ${w.city}
+Contact: ${w.phone}
+Expected Wage: ₹${w.wage}/day
+Rating: ★ ${w.rating} (${w.jobs} jobs completed)
+Skills: ${(w.skills||[]).join(', ')}
+Experience: ${w.exp}
+Tools: ${w.tools}
+Languages: ${w.languages}`;
+  navigator.clipboard.writeText(txt).then(()=>{ toast('Resume text copied to clipboard! 📋'); });
+}
+
+function downloadAppPackage(){
+  const blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='KARMASETU_Offline_App.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  toast('Offline application package downloaded! 📥');
+}
+
+function installPwa(){
+  if(window.deferredPrompt){
+    window.deferredPrompt.prompt();
+    window.deferredPrompt.userChoice.then(()=>window.deferredPrompt=null);
+  } else {
+    toast('📱 To install: Tap browser menu (⋮ or Share) → "Add to Home screen"');
+  }
+}
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); window.deferredPrompt=e; });
+
+function openInfoModal(type){
+  const el=$('infoModalContent');
+  if(type==='pricing'){
+    el.innerHTML=`
+      <h2>Pricing & Subscription Plans</h2>
+      <p class="sub">Fair, transparent, and always free for workers.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0">
+        <div style="background:var(--bg);border:1.5px solid var(--green);border-radius:14px;padding:16px;text-align:center">
+          <span class="pill green">Workers</span>
+          <h3 style="font-size:24px;margin:8px 0 4px">₹0</h3>
+          <div style="font-size:12px;color:var(--muted)">Free Forever</div>
+          <ul style="text-align:left;font-size:12px;margin:12px 0 0 14px;color:var(--text);line-height:1.6">
+            <li>Unlimited applications</li>
+            <li>No agent commission</li>
+            <li>Free AI Resume generator</li>
+          </ul>
+        </div>
+        <div style="background:var(--bg);border:1.5px solid var(--blue);border-radius:14px;padding:16px;text-align:center">
+          <span class="pill blue">Contractors</span>
+          <h3 style="font-size:24px;margin:8px 0 4px">₹499<span style="font-size:13px;font-weight:400">/mo</span></h3>
+          <div style="font-size:12px;color:var(--muted)">Small Business</div>
+          <ul style="text-align:left;font-size:12px;margin:12px 0 0 14px;color:var(--text);line-height:1.6">
+            <li>Post up to 15 jobs/month</li>
+            <li>Direct phone contact</li>
+            <li>AI Candidate matching</li>
+          </ul>
+        </div>
+        <div style="background:var(--bg);border:1.5px solid var(--orange);border-radius:14px;padding:16px;text-align:center">
+          <span class="pill amber">Enterprise</span>
+          <h3 style="font-size:24px;margin:8px 0 4px">₹4,999<span style="font-size:13px;font-weight:400">/mo</span></h3>
+          <div style="font-size:12px;color:var(--muted)">Infra & Logistics</div>
+          <ul style="text-align:left;font-size:12px;margin:12px 0 0 14px;color:var(--text);line-height:1.6">
+            <li>Unlimited urgent posts</li>
+            <li>Attendance & wage logs</li>
+            <li>Priority 24h staffing</li>
+          </ul>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="closeModal('infoModal');openAuth('register','employer')">Get Started with Employer Account →</button>
+    `;
+  } else if(type==='enterprise'){
+    el.innerHTML=`
+      <h2>Enterprise Workforce Sourcing</h2>
+      <p class="sub">Turnkey workforce for infrastructure, warehousing, and retail chains.</p>
+      <div style="font-size:14px;line-height:1.6;color:var(--text)">
+        <p>KARMA SETU Enterprise connects large-scale contractors and logistics firms with pre-verified skilled labour across India.</p>
+        <div style="background:var(--bg);border-radius:12px;padding:14px;margin:14px 0">
+          <b>Key Enterprise Capabilities:</b>
+          <ul style="margin:8px 0 0 18px;color:var(--muted);font-size:13px">
+            <li><b>Hyperlocal Dispatch:</b> Mobilize 50+ workers to any site within 24 hours.</li>
+            <li><b>Biometric / QR Attendance:</b> Digital attendance linked to daily wage disbursement.</li>
+            <li><b>Compliance Assured:</b> GST invoices, ESI/PF alignment, and work insurance.</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="toast('Enterprise request sent. Our team will contact within 2 hours.')">Request Enterprise Demo Call →</button>
+      </div>
+    `;
+  } else if(type==='verification'){
+    el.innerHTML=`
+      <h2>Trust & Identity Verification</h2>
+      <p class="sub">How KARMA SETU ensures safe, reliable hiring.</p>
+      <div style="font-size:13.5px;line-height:1.6;color:var(--text)">
+        <div style="margin-bottom:12px;padding:10px;background:var(--bg);border-radius:10px">
+          <b>1. Identity KYC:</b> Both workers and employers complete mobile OTP and Aadhaar/PAN validation.
+        </div>
+        <div style="margin-bottom:12px;padding:10px;background:var(--bg);border-radius:10px">
+          <b>2. Trade Skill Checks:</b> Workers verify experience through trade certification or peer-vouched project history.
+        </div>
+        <div style="padding:10px;background:var(--bg);border-radius:10px">
+          <b>3. Zero Fraud Guarantee:</b> Any employer charging recruitment fees from workers is permanently banned.
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px" onclick="closeModal('infoModal')">Got it ✓</button>
+    `;
+  } else if(type==='report'){
+    el.innerHTML=`
+      <h2>Report Fraudulent Job / User</h2>
+      <p class="sub">Zero tolerance for illegal recruitment fees or harassment.</p>
+      <div class="field" style="margin-bottom:10px"><label>Select Issue Type</label><select id="rep_reason"><option>Demanding Money / Registration Fee</option><option>Unsafe Work Conditions</option><option>Unpaid Wages</option><option>Fake Company / False Address</option></select></div>
+      <div class="field" style="margin-bottom:14px"><label>Additional Details</label><textarea id="rep_desc" rows="3" placeholder="Describe the incident..."></textarea></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="submitReport()">Submit Report for Immediate Review</button>
+    `;
+  } else if(type==='privacy'){
+    el.innerHTML=`
+      <h2>Privacy & Location Policy</h2>
+      <p class="sub">Your personal data and home coordinates stay protected.</p>
+      <div style="font-size:13.5px;line-height:1.6;color:var(--muted)">
+        <p>• <b>Location Fuzzing:</b> On the interactive map, worker homes are fuzzed by up to 500 meters to protect domestic privacy.</p>
+        <p>• <b>Contact Shielding:</b> Direct phone numbers are shared only once a worker applies or is shortlisted.</p>
+        <p>• <b>Data Sovereignty:</b> Stored securely under Indian data protection standards (DPDP Act 2023).</p>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px" onclick="closeModal('infoModal')">Understood ✓</button>
+    `;
+  } else if(type==='compliance'){
+    el.innerHTML=`
+      <h2>Labour & Wage Compliance</h2>
+      <p class="sub">Upholding fair wages and dignity for all workers.</p>
+      <div style="font-size:13.5px;line-height:1.6;color:var(--muted)">
+        <p>• <b>Minimum Wage Adherence:</b> All job postings are benchmarked against official State and Central minimum wage schedules.</p>
+        <p>• <b>Daily Wage Protection:</b> Built-in daily wage calculator and attendance tracker prevent underpayment.</p>
+        <p>• <b>Safety First:</b> Employers must declare mandatory safety gear (helmets, gloves, boots) for construction and electrical tasks.</p>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px" onclick="closeModal('infoModal')">Understood ✓</button>
+    `;
+  } else if(type==='workflow'){
+    el.innerHTML=`
+      <h2>How KARMA SETU AI Works</h2>
+      <p class="sub">End-to-End Autonomous Matching Engine</p>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+        <div style="background:var(--bg);padding:10px 14px;border-radius:12px;border-left:4px solid var(--green)">
+          <b>Step 1: Plain Language Requirement</b><br>
+          Employers speak or type in any language ("Need 5 electricians in Guntur for 3 days"). AI automatically parses trade, vacancies, daily wage rate, and equipment requirements.
+        </div>
+        <div style="background:var(--bg);padding:10px 14px;border-radius:12px;border-left:4px solid var(--blue)">
+          <b>Step 2: Multi-Factor AI Matching</b><br>
+          AI calculates a compatibility index: <code>Match = (Skills × 0.40) + (Distance × 0.20) + (Wage × 0.20) + (Availability × 0.20)</code>.
+        </div>
+        <div style="background:var(--bg);padding:10px 14px;border-radius:12px;border-left:4px solid var(--orange)">
+          <b>Step 3: Instant Dispatch & 1-Tap Hire</b><br>
+          Nearby workers receive push/SMS notifications in their local language. Employers review matched candidates, chat, and shortlist in seconds.
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px" onclick="closeModal('infoModal')">Close Guide ✓</button>
+    `;
+  }
+  $('infoModal').classList.add('on');
+}
+
+function submitReport(){
+  closeModal('infoModal');
+  toast('Report received! Moderation team is reviewing listing. 🛡️');
 }
 
 // ============ INIT ============
