@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worker Profile &amp; AI Match — Karma Setu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#005D42',
+        'on-success': '#FFFFFF',
+        'warning': '#A05600',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#005D42',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#047857',
+        'light-on-primary-container': '#9FFDD3',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4069F2',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#7D4200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A05600',
+        'light-on-tertiary-container': '#FFE5D3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#151C27',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D3DAEA',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F3FF',
+        'light-surface-container': '#E7EEFE',
+        'light-surface-container-high': '#E2E8F8',
+        'light-surface-container-highest': '#DCE2F3',
+        'light-on-surface': '#151C27',
+        'light-surface-variant': '#D9E5DD',
+        'light-on-surface-variant': '#3E4943',
+        'light-outline': '#6E7A73',
+        'light-outline-variant': '#BDC9C1',
+        'light-inverse-surface': '#2A313D',
+        'light-inverse-on-surface': '#EBF1FF',
+        'light-inverse-primary': '#7BD8B1',
+        'dark-primary': '#7BD8B1',
+        'dark-on-primary': '#003827',
+        'dark-primary-container': '#047857',
+        'dark-on-primary-container': '#9FFDD3',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#002682',
+        'dark-secondary-container': '#0040CB',
+        'dark-on-secondary-container': '#B2C0FF',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#A05600',
+        'dark-on-tertiary-container': '#FFE5D3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0C141F',
+        'dark-on-background': '#DCE2F3',
+        'dark-surface': '#0C141F',
+        'dark-surface-dim': '#0C141F',
+        'dark-surface-bright': '#323946',
+        'dark-surface-container-lowest': '#070E19',
+        'dark-surface-container-low': '#151C27',
+        'dark-surface-container': '#19202B',
+        'dark-surface-container-high': '#232A36',
+        'dark-surface-container-highest': '#2E3541',
+        'dark-on-surface': '#DCE2F3',
+        'dark-surface-variant': '#3E4943',
+        'dark-on-surface-variant': '#BDC9C1',
+        'dark-outline': '#88938C',
+        'dark-outline-variant': '#3E4943',
+        'dark-inverse-surface': '#DCE2F3',
+        'dark-inverse-on-surface': '#2A313D',
+        'dark-inverse-primary': '#006C4E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Top Horizontal Navigation Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#worker-home" class="flex items-center gap-gutter-sm shrink-0">
+            <span class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">hub</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">Karma Setu</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Worker Desk</span>
+            </div>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xs">
+            <a href="#discover" class="px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Discover jobs</span>
+            </a>
+            <a href="#profile" aria-current="page" class="px-3 py-2 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Skills &amp; degree</span>
+            </a>
+            <a href="#applications" class="px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Applications</span>
+            </a>
+            <a href="#ai-coach" class="px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">AI coach</span>
+            </a>
+            <a href="#messages" class="px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change inline-flex items-center gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Messages</span>
+              <!-- COMPONENT: badge-dot -->
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread messages" class="inline-block w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary"></span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">translate</span>
+            <select aria-label="Select language" class="bg-transparent border-0 p-0 pr-5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+              <option value="en">EN</option>
+              <option value="hi">हिन्दी</option>
+              <option value="kn">ಕನ್ನಡ</option>
+              <option value="te">తెలుగు</option>
+              <option value="ta">தமிழ்</option>
+              <option value="mr">मराठी</option>
+            </select>
+          </div>
+
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light or dark mode" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]">dark_mode</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-2 border-l border-light-outline-variant dark:border-dark-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA24JzvehnGWlit-xKMvxgwWx5j3FQkqRk0dMiSNxmfWuFwgpKNeY9ueLcAyAfdJ13spJ2ly5g3DyqnLjEyCGRgr7GBuLZa9s1sVhCd1ezOYEpr1kl0NLezTS_qnBIXegM9xM8ov3pFyklFwlPxVJa2ZPUp5L0ofyZSBemnWP9HCNGpQY6EYoiqo-iBY_XAQyYZrd-C42_84ZJCPwXwchg4JYiZCQ887btJKUSZ07A44elujQbC" alt="Rajesh Kumar" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="hidden xl:flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Rajesh Kumar</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Whitefield · Available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Skills, degree &amp; AI recommendations</h1>
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">AI profile sync</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Update your education, grade, and trade or technical skills to unlock personalized AI job and career recommendations.
+          </p>
+        </div>
+
+        <button id="save-profile-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Save &amp; refresh AI matches</span>
+        </button>
+      </section>
+
+      <!-- 12-Col Grid: Left 7 Cols Profile Editor / Right 5 Cols AI Degree & Skill Recommendations -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left 7 Columns: Education, Grade & Skills Editor -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Education, Degree & Grade Card -->
+          <section aria-label="Degree and grade details" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">school</span>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Degree &amp; academic grade</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Used by AI matcher</span>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Highest degree / qualification</span>
+                <select id="degree-select" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+                  <option value="ITI Diploma — Electrical" selected>ITI Diploma — Electrical</option>
+                  <option value="Polytechnic Diploma — Mechanical">Polytechnic Diploma — Mechanical</option>
+                  <option value="B.Tech / B.E. — Electrical &amp; Electronics">B.Tech / B.E. — Electrical &amp; Electronics</option>
+                  <option value="B.Sc. / B.Com / B.A. Graduate">B.Sc. / B.Com / B.A. Graduate</option>
+                  <option value="12th Pass (Higher Secondary)">12th Pass (Higher Secondary)</option>
+                  <option value="10th Pass / Vocational Cert">10th Pass / Vocational Cert</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Institution / board</span>
+                <input id="institution-input" type="text" value="Govt. ITI Peenya, Bengaluru" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Grade / percentage / CGPA</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <input id="grade-input" type="text" value="84%" class="flex-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+                  <select id="grade-scale" aria-label="Grade scale" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-2.5 py-2 font-label text-label-md text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+                    <option value="%">%</option>
+                    <option value="CGPA">CGPA</option>
+                    <option value="Grade">Grade</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Passing year</span>
+                <input type="text" value="2020" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+              </label>
+            </div>
+          </section>
+
+          <!-- Skills & Certifications Editor Card -->
+          <section aria-label="Skills and certifications" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">build</span>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Skills &amp; trade certifications</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">5 active skills</span>
+            </header>
+
+            <!-- Interactive Skill Chips -->
+            <div id="skills-container" class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="skill-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">3-Phase Panel Wiring</span>
+                <button type="button" aria-label="Remove 3-Phase Panel Wiring" class="remove-skill hover:opacity-70"><span class="material-symbols-outlined text-[14px]">close</span></button>
+              </span>
+              <span class="skill-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Industrial Maintenance</span>
+                <button type="button" aria-label="Remove Industrial Maintenance" class="remove-skill hover:opacity-70"><span class="material-symbols-outlined text-[14px]">close</span></button>
+              </span>
+              <span class="skill-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">PLC Troubleshooting</span>
+                <button type="button" aria-label="Remove PLC Troubleshooting" class="remove-skill hover:opacity-70"><span class="material-symbols-outlined text-[14px]">close</span></button>
+              </span>
+              <span class="skill-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Safety Compliance</span>
+                <button type="button" aria-label="Remove Safety Compliance" class="remove-skill hover:opacity-70"><span class="material-symbols-outlined text-[14px]">close</span></button>
+              </span>
+              <span class="skill-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">DG Set Servicing</span>
+                <button type="button" aria-label="Remove DG Set Servicing" class="remove-skill hover:opacity-70"><span class="material-symbols-outlined text-[14px]">close</span></button>
+              </span>
+            </div>
+
+            <!-- Add New Skill Row -->
+            <form id="add-skill-form" class="flex items-center gap-gutter-xs">
+              <input id="new-skill-input" type="text" placeholder="Add a skill (e.g., Solar Inverter Setup, AutoCAD, Tally)..." aria-label="Add new skill" class="flex-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+              <button type="submit" class="shrink-0 px-3.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">+ Add skill</span>
+              </button>
+            </form>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Trade license / certification</span>
+                <input type="text" value="Wireman Permit · Govt. of Karnataka" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Expected daily wage / salary</span>
+                <input type="text" value="₹850/day or ₹25,000/mo" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right 5 Columns: AI Degree, Grade & Skill Recommendation Engine -->
+        <aside aria-label="AI degree and skill recommendations" class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">AI degree &amp; skill matches</h2>
+            <span id="ai-sync-status" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">Live for ITI (84%)</span>
+          </div>
+
+          <!-- Recommendation 1 -->
+          <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Senior Maintenance Technician</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Bosch Automotive · Peenya · ₹28,500/mo</p>
+              </div>
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">95% match</span>
+              </span>
+            </header>
+            <p class="ai-reason font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Recommended for your <strong>ITI Diploma — Electrical (84%)</strong> + PLC Troubleshooting &amp; 3-Phase Wiring skills.
+            </p>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">4.2 km away</span>
+              <button type="button" class="px-3.5 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Apply now</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Recommendation 2 -->
+          <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Electrical Safety Lead</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Namma Metro Phase 3 · Whitefield · ₹950/day</p>
+              </div>
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">91% match</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Your 84% academic grade qualifies you for supervisory-tier roles with Wireman Permit verification.
+            </p>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2.1 km away</span>
+              <button type="button" class="px-3.5 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Apply now</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Other AI Option: Upskilling & AI Resume Builder -->
+          <section aria-label="AI career tools" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">description</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Other AI tools for your profile</h3>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              AI detected a +12% pay boost if you add <strong>EV Charger Installation</strong> to your ITI Electrical profile.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-xs pt-1">
+              <button id="generate-resume-btn" type="button" class="px-3.5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Generate AI resume</span>
+              </button>
+              <button type="button" class="px-3.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">View skill gap plan</span>
+              </button>
+            </div>
+            <div id="resume-toast" class="hidden rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary dark:text-dark-primary">AI resume generated from your degree, 84% grade, and 5 skills.</span>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Light / Dark Mode Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    });
+
+    // Add & Remove Skill Chips
+    const skillsContainer = document.getElementById('skills-container');
+    const addSkillForm = document.getElementById('add-skill-form');
+    const newSkillInput = document.getElementById('new-skill-input');
+
+    skillsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.remove-skill');
+      if (btn) btn.closest('.skill-chip').remove();
+    });
+
+    addSkillForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = newSkillInput.value.trim();
+      if (!val) return;
+      const chip = document.createElement('span');
+      chip.className = 'skill-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary';
+      chip.innerHTML = `<span data-design-text-token="label-md" class="font-label text-label-md"></span><button type="button" class="remove-skill hover:opacity-70"><span class="material-symbols-outlined text-[14px]">close</span></button>`;
+      chip.querySelector('span').textContent = val;
+      skillsContainer.appendChild(chip);
+      newSkillInput.value = '';
+    });
+
+    // Save & Refresh AI Matches
+    const saveBtn = document.getElementById('save-profile-btn');
+    const degreeSelect = document.getElementById('degree-select');
+    const gradeInput = document.getElementById('grade-input');
+    const aiSyncStatus = document.getElementById('ai-sync-status');
+    saveBtn.addEventListener('click', () => {
+      const deg = degreeSelect.value.split('—')[0].trim();
+      const grade = gradeInput.value.trim();
+      aiSyncStatus.textContent = `Updated for ${deg} (${grade})`;
+    });
+
+    // Generate AI Resume
+    const genResumeBtn = document.getElementById('generate-resume-btn');
+    const resumeToast = document.getElementById('resume-toast');
+    genResumeBtn.addEventListener('click', () => {
+      resumeToast.classList.remove('hidden');
+    });
+  </script>
+
+
+</body></html>
